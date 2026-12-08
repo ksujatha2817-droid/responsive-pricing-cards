@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Pricing Cards</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #eee;
+    margin-bottom: 25px;
+}
+
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.toggle button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: white;
+    color: #333;
+    font-weight: bold;
+}
+
+.toggle button.active {
+    background: #222;
+    color: white;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+.card h2 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #667eea;
+    font-size: 38px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.price span {
+    font-size: 15px;
+    color: #777;
+}
+
+.card ul {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.card li {
+    padding: 10px;
+    color: #555;
+    border-bottom: 1px solid #eee;
+}
+
+.card button {
+    width: 100%;
+    padding: 13px;
+    background: #667eea;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #764ba2;
+}
+
+.popular {
+    border: 3px solid #667eea;
+}
+
+.tag {
+    background: #667eea;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Choose Your Plan</h1>
+    <p class="subtitle">Simple and affordable pricing for everyone</p>
+
+    <div class="toggle">
+        <button id="monthlyBtn" class="active"
+        onclick="changePlan('monthly')">Monthly</button>
+
+        <button id="yearlyBtn"
+        onclick="changePlan('yearly')">Yearly</button>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Basic</h2>
+            <p>For beginners</p>
+
+            <div class="price" id="basicPrice">
+                ₹199<span>/month</span>
+            </div>
+
+            <ul>
+                <li>✔ 5 Projects</li>
+                <li>✔ Basic Support</li>
+                <li>✔ 5 GB Storage</li>
+                <li>✔ Email Support</li>
+            </ul>
+
+            <button onclick="selectPlan('Basic')">
+                Choose Plan
+            </button>
+        </div>
+
+        <div class="card popular">
+            <span class="tag">MOST POPULAR</span>
+            <h2 style="margin-top:15px;">Pro</h2>
+            <p>For professionals</p>
+
+            <div class="price" id="proPrice">
+                ₹499<span>/month</span>
+            </div>
+
+            <ul>
+                <li>✔ 20 Projects</li>
+                <li>✔ Priority Support</li>
+                <li>✔ 50 GB Storage</li>
+                <li>✔ Advanced Features</li>
+            </ul>
+
+            <button onclick="selectPlan('Pro')">
+                Choose Plan
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Premium</h2>
+            <p>For businesses</p>
+
+            <div class="price" id="premiumPrice">
+                ₹999<span>/month</span>
+            </div>
+
+            <ul>
+                <li>✔ Unlimited Projects</li>
+                <li>✔ 24/7 Support</li>
+                <li>✔ 100 GB Storage</li>
+                <li>✔ All Premium Features</li>
+            </ul>
+
+            <button onclick="selectPlan('Premium')">
+                Choose Plan
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+const prices = {
+    monthly: {
+        basic: 199,
+        pro: 499,
+        premium: 999
+    },
+    yearly: {
+        basic: 1999,
+        pro: 4999,
+        premium: 9999
+    }
+};
+
+function changePlan(plan) {
+
+    document.getElementById("basicPrice").innerHTML =
+        "₹" + prices[plan].basic +
+        "<span>/" + plan + "</span>";
+
+    document.getElementById("proPrice").innerHTML =
+        "₹" + prices[plan].pro +
+        "<span>/" + plan + "</span>";
+
+    document.getElementById("premiumPrice").innerHTML =
+        "₹" + prices[plan].premium +
+        "<span>/" + plan + "</span>";
+
+    document.getElementById("monthlyBtn")
+        .classList.toggle("active", plan === "monthly");
+
+    document.getElementById("yearlyBtn")
+        .classList.toggle("active", plan === "yearly");
+}
+
+function selectPlan(plan) {
+    alert("You selected the " + plan + " plan!");
+}
+
+</script>
+
+</body>
+</html>
+
